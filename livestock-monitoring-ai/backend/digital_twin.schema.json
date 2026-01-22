@@ -1,0 +1,44 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Farm Sector Digital Twin",
+  "type": "object",
+  "required": ["sector_id", "timestamp", "automated_feeder", "water_level", "gate_status"],
+  "properties": {
+    "sector_id": {
+      "type": "string",
+      "description": "Unique sector identifier"
+    },
+    "timestamp": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "automated_feeder": {
+      "type": "object",
+      "required": ["state"],
+      "properties": {
+        "state": {
+          "type": "string",
+          "enum": ["on", "off"]
+        },
+        "last_updated": {
+          "type": "string",
+          "format": "date-time"
+        }
+      }
+    },
+    "water_level": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 100,
+      "description": "Percent full"
+    },
+    "gate_status": {
+      "type": "string",
+      "enum": ["locked", "open"]
+    },
+    "metadata": {
+      "type": "object",
+      "additionalProperties": true
+    }
+  }
+}

@@ -1,0 +1,108 @@
+openapi: 3.0.3
+info:
+  title: FarmVision Sync API
+  version: 0.1.0
+  description: REST API for syncing livestock vitals and retrieving alerts.
+servers:
+  - url: http://localhost:8000
+paths:
+  /livestock/vitals:
+    post:
+      summary: Ingest livestock vitals
+      operationId: postLivestockVitals
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/VitalsPayload"
+      responses:
+        "202":
+          description: Vitals accepted
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/StatusResponse"
+  /alerts:
+    get:
+      summary: Retrieve active alerts
+      operationId: getAlerts
+      parameters:
+        - in: query
+          name: livestock_id
+          schema:
+            type: string
+            format: uuid
+        - in: query
+          name: status
+          schema:
+            type: string
+            example: open
+      responses:
+        "200":
+          description: Alert list
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/AlertList"
+components:
+  schemas:
+    VitalsPayload:
+      type: object
+      required:
+        - livestock_id
+        - recorded_at
+      properties:
+        livestock_id:
+          type: string
+          format: uuid
+        recorded_at:
+          type: string
+          format: date-time
+        heart_rate_bpm:
+          type: integer
+        temperature_c:
+          type: number
+          format: float
+        latitude:
+          type: number
+          format: float
+        longitude:
+          type: number
+          format: float
+        source:
+          type: string
+        metadata:
+          type: object
+          additionalProperties: true
+    StatusResponse:
+      type: object
+      properties:
+        status:
+          type: string
+          example: accepted
+    Alert:
+      type: object
+      properties:
+        id:
+          type: string
+          format: uuid
+        livestock_id:
+          type: string
+          format: uuid
+          nullable: true
+        alert_type:
+          type: string
+        severity:
+          type: string
+        message:
+          type: string
+        status:
+          type: string
+        created_at:
+          type: string
+          format: date-time
+    AlertList:
+      type: array
+      items:
+        $ref: "#/components/schemas/Alert"

@@ -1,0 +1,16 @@
+[tool.black]
+line-length = 88
+target-version = ["py311"]
+
+[tool.ruff]
+line-length = 88
+src = ["farmvision", "tests", "tools"]
+target-version = "py311"
+select = ["E", "F", "I", "UP", "B"]
+
+[tool.ruff.isort]
+known-first-party = ["farmvision"]
+
+[tool.pytest.ini_options]
+addopts = "-q"
+testpaths = ["tests"]
